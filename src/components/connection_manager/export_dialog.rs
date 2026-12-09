@@ -57,7 +57,6 @@ impl Render for ExportDialogState {
         let view = cx.entity();
         let all_selected = self.selected.iter().all(|&s| s);
         let none_selected = self.selected.iter().all(|&s| !s);
-        let count = self.connections.len();
         let mode = self.mode;
 
         div()
@@ -91,9 +90,7 @@ impl Render for ExportDialogState {
                                     .on_click(move |_, _, cx| {
                                         let new_val = !all_selected;
                                         view.update(cx, |this, cx| {
-                                            for i in 0..count {
-                                                this.selected[i] = new_val;
-                                            }
+                                            this.selected.fill(new_val);
                                             cx.notify();
                                         });
                                     })
